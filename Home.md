@@ -1,3 +1,6 @@
+
+<img width="1830" height="1862" alt="image" src="https://github.com/user-attachments/assets/b664e039-badf-4902-908b-9c4a766a8c34" />
+
 Welcome to the Trinity-RFT wiki!
 # NPU Native Support for Trinity-RFT (RFC)
 
