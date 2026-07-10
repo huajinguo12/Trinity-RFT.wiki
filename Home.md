@@ -5,7 +5,7 @@
 
 ## 1. Background & Motivation
 
-Trinity-RFT is a post-training framework built on verl, Ray, and vLLM — all originally GPU-centric (CUDA / NCCL / `GPU` Ray resource). Ascend NPU is now a first-class PyTorch backend via `torch_npu`, with HCCL mirroring NCCL's API and `vllm-ascend` providing vLLM support.
+Trinity-RFT is a post-training framework built on verl, Ray, and vLLM — all originally GPU-centric. Ascend NPU is now a first-class PyTorch backend via `torch_npu`, with HCCL mirroring NCCL's API and `vllm-ascend` providing vLLM support.
 
 Growing demand for RLHF / GRPO post-training on Ascend 910B/C NPUs motivates this proposal. The goal: `trinity run --config <yaml>` should launch end-to-end (Ray + vLLM rollout + verl FSDP trainer) on an NPU-only cluster with **no breaking changes to the GPU path** and **no per-file `torch.cuda` rewrites**.
 
@@ -13,11 +13,9 @@ This proposal documents the migration points validated on a 1-node × 8-NPU (910
 
 ## 2. Proposed Implementation Steps
 
-Each layer is independently overrideable so the GPU codepath remains the default when `torch_npu` is absent.
-
 ### 2.1 The `transfer_to_npu` Bridge
 
-The single load-bearing hook is `torch_npu.contrib.transfer_to_npu`, a monkey-patch that redirects `torch.cuda.*` → `torch.npu.*`. Importing it at the CLI entrypoint (`trinity/cli/launcher.py`) makes legacy `torch.cuda.set_device`, `torch.cuda.synchronize`, `torch.device("cuda")` calls in verl/vLLM function on Ascend **without per-file edits** — the difference between a 2-line change and a 50-file rewrite.
+The single load-bearing hook is `torch_npu.contrib.transfer_to_npu`, a monkey-patch that redirects `torch.cuda.*` → `torch.npu.*`. Importing it at the CLI entrypoint (`trinity/cli/launcher.py`) makes legacy `torch.cuda.set_device`, `torch.cuda.synchronize`, `torch.device("cuda")` calls in verl/vLLM function on Ascend without per-file edits.
 
 ```python
 import torch_npu
@@ -125,8 +123,4 @@ Does the migration volume (9 migration points across 13 files) favor Option A's 
 
 ## 4. Conclusion
 
-The migration is **preliminarily working end-to-end** (`trinity run` → Ray + vLLM rollout + FSDP trainer); the previously open `torch.compile` gap (§2.6) is now resolved via a first-class `use_torch_compile` config field. The 9 migration points span 4 layers (Ray resource detection, collective backend, FSDP device binding, verl trainer auto-detection) and are gated by a single `transfer_to_npu` import, keeping GPU the default when `torch_npu` is absent.
-
-Community input requested on:
-- Code organization strategy (§3, Option A/B)
-- Test threshold relaxations (§2.7) — conditional on device, or unconditional with NPU-explaining comments?
+The migration is **preliminarily working end-to-end** (`trinity run` → Ray + vLLM rollout + FSDP trainer). The 9 migration points span 4 layers (Ray resource detection, collective backend, FSDP device binding, verl trainer auto-detection) and are gated by a single `transfer_to_npu` import, keeping GPU the default when `torch_npu` is absent.
