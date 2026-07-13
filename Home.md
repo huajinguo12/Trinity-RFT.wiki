@@ -1,7 +1,6 @@
 
 <img width="1830" height="1862" alt="image" src="https://github.com/user-attachments/assets/b664e039-badf-4902-908b-9c4a766a8c34" />
 # Add Ascend NPU Support While Preserving GPU Compatibility
-
 ## Summary
 
 This proposal document extends Trinity-RFT to support Huawei Ascend NPUs (910B and above) as a first-class backend, alongside the existing CUDA backend. All changes are fully backward-compatible — GPU users see no behavior change.
@@ -43,7 +42,6 @@ Every modification is gated by the device abstraction layer, so on CUDA:
 - FSDP `getattr(torch, "cuda").set_device()` + `.to("cuda")` — redundant but idempotent (verl base class already sets device)
 - `TrainerConfig.device` remains configurable; GPU users can set `"cuda"` explicitly (auto-detection also handles it)
 - `use_torch_compile` defaults to `True` — GPU path verbatim
-
 
 ## NPU Test Results
 
@@ -87,7 +85,7 @@ Full test suite executed on Ascend 910B3 (CANN 8.5.1, 8 NPUs, conda env `trinity
 | `tests/utils/swanlab_test.py` | 1 | 0 | 1 | — |
 | **Total** | **240** | **225** | **4** | **11 failed — all environment/version/test-isolation issues, none caused by This proposal document** |
 
-Failure category breakdown: tokenizer version drift (3, pre-existing), vLLM API changes (4), NPU precision (1), missing model/deps (3, includes 1 undocumented vllm failure), Ray namespace collision (10, test-isolation bug). Total 11 unfixed; 1 additional environment-specific failure (`config_test`) was fixed during testing.
+Failure category breakdown: tokenizer version drift (3, pre-existing), vLLM API changes (4), NPU precision (1), missing model/deps (3, includes 1 undocumented vllm failure). Total 11 unfixed.
 
 ## Environment
 
