@@ -87,6 +87,7 @@ Full test suite executed on Ascend 910B3 (CANN 8.5.1, 8 NPUs, conda env `trinity
 
 Failure category breakdown: tokenizer version drift (3, pre-existing), vLLM API changes (4), NPU precision (1), missing model/deps (3, includes 1 undocumented vllm failure). Total 11 unfixed.
 
+
 ## Environment
 
 Ascend NPU users set (CUDA users do nothing):
