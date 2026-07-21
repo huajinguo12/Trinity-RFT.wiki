@@ -8,6 +8,9 @@ This proposal document extends Trinity-RFT to support Huawei Ascend NPUs (910B a
 ## Motivation
 
 Trinity-RFT is a post-training framework built on verl, Ray, and vLLM — all originally GPU-centric. Ascend NPU is now a first-class PyTorch backend via `torch_npu`, with HCCL mirroring NCCL's API and `vllm-ascend` providing vLLM support. Growing demand for RLHF / GRPO post-training on Ascend 910B/C NPUs motivates This proposal document. The goal: `trinity run --config <yaml>` should launch end-to-end (Ray + vLLM rollout + verl FSDP trainer) on an NPU-only cluster without forking the codebase, while keeping the GPU path untouched.
+[Trinity用例执行结果.xlsx](https://github.com/user-attachments/files/30211647/Trinity.xlsx)
+
+[gpu-tensorboard.zip](https://github.com/user-attachments/files/30211702/gpu-tensorboard.zip)
 
 This proposal document documents the migration points validated on a 1-node × 8-NPU (910B3, 64 GB HBM) server.
 
@@ -15,7 +18,9 @@ This proposal document documents the migration points validated on a 1-node × 8
 
 | Area | File | Change |
 |---|---|---|
-| Device abstraction layer | `trinity/utils/device.py` | `get_device_type()` / `is_npu()` / `is_cuda()` / `is_cpu()` for detection; `get_ray_resource_key()` → `"NPU"`/`"GPU"`; `get_collective_backend()` → `"hccl"`/`"nccl"`. `TRINITY_DEVICE` env var forces `cuda`/`npu`/`cpu` and skips auto-detection. |
+| Device abstraction layer | `trinity/utils/device.py` | `get_device_type()` / `is_npu()` / `is_cu
+[npu-tensorboard.zip](https://github.com/user-attachments/files/30211705/npu-tensorboard.zip)
+da()` / `is_cpu()` for detection; `get_ray_resource_key()` → `"NPU"`/`"GPU"`; `get_collective_backend()` → `"hccl"`/`"nccl"`. `TRINITY_DEVICE` env var forces `cuda`/`npu`/`cpu` and skips auto-detection. |
 | Ray resource detection | `trinity/common/config_validator.py` | `get_ray_resource_key()` reads `"NPU"` or `"GPU"` from Ray cluster Resources |
 | Placement group | `trinity/common/models/__init__.py` | Bundle key `{resource_key: 1, "CPU": 8}`; `STRICT_PACK` strategy kept unconditionally (benefits both NPU HCCL and GPU NVLink) |
 | Sync method enum | `trinity/common/constants.py` | `"online"` alias dynamically resolved to `"hccl"` (NPU) or `"nccl"` (GPU) via metaclass override |
