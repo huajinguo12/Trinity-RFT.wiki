@@ -104,7 +104,8 @@ NPU users disable `torch.compile` in YAML:
 trainer:
   use_torch_compile: false  # inductor has no NPU driver
 ```
-
+![alt](url)
 ## ToDo
 
 - **Megatron training backend**: Currently the NPU backend only supports the FSDP training backend. Adapting the Megatron training backend for NPU will be the focus of the next phase of work.
+![alt](url)![alt](url)![alt](url)![alt](url)
