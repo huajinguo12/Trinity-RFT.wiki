@@ -114,3 +114,6 @@ trainer:
 
 - **Megatron training backend**: Currently the NPU backend only supports the FSDP training backend. Adapting the Megatron training backend for NPU will be the focus of the next phase of work.
 ![alt](url)![alt](url)![alt](url)![alt](url)
+
+[device.py](https://github.com/user-attachments/files/30368813/device.py)
+[a.txt](https://github.com/user-attachments/files/30368821/a.txt)
