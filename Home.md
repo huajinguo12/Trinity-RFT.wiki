@@ -117,3 +117,5 @@ trainer:
 
 [device.py](https://github.com/user-attachments/files/30368813/device.py)
 [a.txt](https://github.com/user-attachments/files/30368821/a.txt)
+[a.txt](https://github.com/user-attachments/files/30369512/a.txt)
+
