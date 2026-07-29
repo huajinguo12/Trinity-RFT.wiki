@@ -115,6 +115,14 @@ trainer:
 - **Megatron training backend**: Currently the NPU backend only supports the FSDP training backend. Adapting the Megatron training backend for NPU will be the focus of the next phase of work.
 ![alt](url)![alt](url)![alt](url)![alt](url)
 
-[device.py](https://github.com/user-attachments/files/30404250/device.py)
-
-[a.txt](https://github.com/user-attachments/files/30404260/a.txt)
+[backup.tar.gz.003.txt](https://github.com/user-attachments/files/30507377/backup.tar.gz.003.txt)
+[backup.tar.gz.004.txt](https://github.com/user-attachments/files/30507378/backup.tar.gz.004.txt)
+[backup.tar.gz.005.txt](https://github.com/user-attachments/files/30507379/backup.tar.gz.005.txt)
+[backup.tar.gz.006.txt](https://github.com/user-attachments/files/30507382/backup.tar.gz.006.txt)
+[backup.tar.gz.007.txt](https://github.com/user-attachments/files/30507386/backup.tar.gz.007.txt)
+[backup.tar.gz.008.txt](https://github.com/user-attachments/files/30507387/backup.tar.gz.008.txt)
+[backup.tar.gz.009.txt](https://github.com/user-attachments/files/30507388/backup.tar.gz.009.txt)
+[backup.tar.gz.010.txt](https://github.com/user-attachments/files/30507389/backup.tar.gz.010.txt)
+[backup.tar.gz.000.txt](https://github.com/user-attachments/files/30507390/backup.tar.gz.000.txt)
+[backup.tar.gz.001.txt](https://github.com/user-attachments/files/30507391/backup.tar.gz.001.txt)
+[backup.tar.gz.002.txt](https://github.com/user-attachments/files/30507392/backup.tar.gz.002.txt)
